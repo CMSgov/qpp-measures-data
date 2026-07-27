@@ -12,7 +12,13 @@ def read_and_sort_json(filepath):
 def sort_single_source(single_source):
     sorted_source = deepcopy(single_source)
     for x in sorted_source.values():
-        x.update(dict(performanceOptions=sorted(x["performanceOptions"], key=sort_performance_options)))
+        x.update(
+            dict(
+                performanceOptions=sorted(
+                    x["performanceOptions"], key=sort_performance_options
+                )
+            )
+        )
     return sorted_source
 
 
