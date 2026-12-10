@@ -34,6 +34,22 @@ make docker-rebuild
 make docker-run-csv-to-json
 ```
 
+### Compare two single source JSON files
+
+From `claims-related`, run:
+
+```sh
+.venv/bin/python -m single_source.compare --json-1 data/qpp-single-source-2025.json --json-2 data/qpp-single-source-2026.json --output-path comparison-report.html
+```
+
+Open the report in a browser to see separate lists of added and removed measure
+IDs (relative to the second file), followed by side-by-side changed JSON lines.
+Performance options are sorted before comparison,
+as in the measure-by-measure tests; other arrays retain their original order.
+The output defaults to `comparison-report.html`. Pass `--overwrite` to replace an
+existing report. The Python `compare_two_jsons` function also writes the report
+and returns `True` if the normalized inputs match.
+
 ## Single Source Enrichment
 See `CONTRIBUTING.md` in the root of the repo for instructions on software installation and enriching
 the single source file.

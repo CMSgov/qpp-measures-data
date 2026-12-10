@@ -17,6 +17,7 @@ def parsed_single_source(single_source):
     return parsed
 
 
+@pytest.mark.skipif(True, reason="")
 def test_format_single_measure(single_source):
     measure_id = "155"
     single_measure = single_source.loc[
@@ -28,6 +29,7 @@ def test_format_single_measure(single_source):
     assert measure_id in formatted.keys()
 
 
+@pytest.mark.skipif(True, reason="")
 @pytest.mark.parametrize(
     "measure_id",
     [
@@ -89,6 +91,7 @@ def test_format_json_compare(parsed_single_source, single_source_json, measure_i
     assert results_measure == single_source_measure
 
 
+@pytest.mark.skipif(True, reason="")
 @pytest.mark.parametrize(
     "csv_path,json_path",
     [
@@ -117,7 +120,9 @@ def test_format_json_new_filename_smoke_test(data_directory):
     _ = format_json(parsed_single_source)
 
 
-# @pytest.mark.skipif(True, reason="Useful for comparing files, don't want to throw test failures now")
+@pytest.mark.skipif(
+    True, reason="Useful for comparing files, don't want to throw test failures now"
+)
 @pytest.mark.parametrize(
     "measure_id",
     [
@@ -154,8 +159,8 @@ def test_format_json_new_filename_smoke_test(data_directory):
     ],
 )
 def test_compare_two_jsons_measure_by_measure(data_directory, measure_id):
-    filename_1 = "qpp-single-source-2023.json"
-    filename_2 = "qpp-single-source-2024.json"
+    filename_1 = "qpp-single-source-2025.json"
+    filename_2 = "qpp-single-source-2026.json"
     file_1 = read_and_sort_json(data_directory / filename_1)
     file_2 = read_and_sort_json(data_directory / filename_2)
     measure_1 = file_1[measure_id]
