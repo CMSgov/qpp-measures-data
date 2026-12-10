@@ -40,6 +40,9 @@ export enum Programs {
     PCF = 'pcf',
     APP1 = 'app1',
     APP_PLUS = 'appPlus',
+    ASM_HF = 'asmHf',
+    ASM_LBP = 'asmLbp',
+    LEAD = 'lead',
     SSP = 'ssp',
     G0053 = 'G0053',
     G0054 = 'G0054',
@@ -126,7 +129,9 @@ export interface QualityMeasure extends BaseMeasure {
     nqfId: string | null;
     isClinicalGuidelineChanged: boolean;
     clinicalGuidelineChanged: string[];
-    isHighPriority: boolean;
+    isHighPriority?: boolean;
+    isCoreMeasure?: boolean;
+    coreMeasureFor?: Programs[];
     isInverse: boolean;
     dataDisplayFormat: DataDisplayFormat;
     overallAlgorithm?: string | null;
