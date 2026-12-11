@@ -9,6 +9,7 @@ from itertools import chain
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 from single_source.parser import (
     Column,
@@ -59,7 +60,7 @@ def parse_args(args) -> argparse.Namespace:
     return parsed_args
 
 
-def format_json(parsed_single_source) -> dict:
+def format_json(parsed_single_source: pd.DataFrame) -> dict:
     grouped = parsed_single_source.groupby("overall_measure_id")
     results = {}
     for m_id, grp in grouped:
@@ -68,7 +69,7 @@ def format_json(parsed_single_source) -> dict:
     return results
 
 
-def format_measure(data, measure_id) -> dict:
+def format_measure(data: pd.DataFrame, measure_id: str) -> dict:
     submission_groups = data.groupby("submission_criteria")
 
     performance_options = []
@@ -117,7 +118,7 @@ def format_measure(data, measure_id) -> dict:
     return result
 
 
-def get_procedure(data) -> list:
+def get_procedure(data: pd.DataFrame) -> list:
     procedure_column = Column.procedure
     columns = [
         procedure_column,
@@ -137,7 +138,7 @@ def get_procedure(data) -> list:
     return results
 
 
-def get_all_performance_options(data, submission_criteria) -> list:
+def get_all_performance_options(data: pd.DataFrame, submission_criteria: str) -> list:
     results = []
     for x in PERFORMANCE_OPTIONS:
         perf_opt = get_performance_option(data, x, submission_criteria)
@@ -145,7 +146,9 @@ def get_all_performance_options(data, submission_criteria) -> list:
     return list(chain.from_iterable(results))
 
 
-def get_performance_option(data, option, submission_criteria) -> list:
+def get_performance_option(
+    data: pd.DataFrame, option: str, submission_criteria: str
+) -> list:
     columns = [
         option,
         "modifier_inclusion",
@@ -185,7 +188,7 @@ def get_performance_option(data, option, submission_criteria) -> list:
     return results
 
 
-def write_json(json_data, file_path) -> None:
+def write_json(json_data: dict, file_path: str) -> None:
     with open(file_path, "w") as file_handle:
         json.dump(json_data, file_handle, sort_keys=True, indent=4)
 

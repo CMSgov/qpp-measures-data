@@ -22,3 +22,6 @@ docker-compare-json:
 
 docker-test:
 	docker run -it --rm -v $(PWD)/data:/home/app/data single-source:latest ./.venv/bin/python -m pytest tests/test_parse_single_source/test_parser.py
+
+launch-jupyter:
+	uv run --with jupyter jupyter lab

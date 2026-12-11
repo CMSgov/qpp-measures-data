@@ -26,7 +26,11 @@ def main():
 
 
 def compare_two_jsons(
-    json_1, json_2, output_path="comparison-report.html", *, overwrite=False
+    json_1: str,
+    json_2: str,
+    output_path: str = "comparison-report.html",
+    *,
+    overwrite: bool = False,
 ):
     """Write a measure-by-measure HTML report and return whether the files match."""
     output_path = Path(output_path)
@@ -50,13 +54,13 @@ def compare_two_jsons(
     return not differences
 
 
-def read_and_sort_json(filepath):
+def read_and_sort_json(filepath: str):
     single_source = read_json(filepath)
     sorted_single_source = sort_single_source(single_source)
     return sorted_single_source
 
 
-def sort_single_source(single_source):
+def sort_single_source(single_source: dict):
     sorted_source = deepcopy(single_source)
     for x in sorted_source.values():
         x.update(
@@ -69,7 +73,7 @@ def sort_single_source(single_source):
     return sorted_source
 
 
-def sort_performance_options(key):
+def sort_performance_options(key: dict):
     """
     Need to sort the performanceOptions list (json array) because the order is
     irrelevant for the performanceOptions.  Sort the array so if they have the same
