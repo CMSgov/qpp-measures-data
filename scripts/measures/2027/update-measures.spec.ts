@@ -612,22 +612,22 @@ describe('update-measures', () => {
         it('ingests a Core Measure change request csv and sets isCoreMeasure', () => {
             vol.fromNestedJSON({
                 'fakepath': {
-                    'core.csv': 'Category,*** Quality Number (#) / QCDR #,*** Core Measure\nQuality,001,Y\n',
+                    'core.csv': 'Category,*** Quality Number (#) / QCDR #,*** Core Measure\nQuality,009,Y\n',
                 },
             });
             jest.spyOn(logger, 'info').mockImplementation(jest.fn());
             const warningSpy = jest.spyOn(logger, 'warning').mockImplementation(jest.fn());
             const errorSpy = jest.spyOn(logger, 'error').mockImplementation(jest.fn());
 
-            volatileMeasures.find((m: any) => m.measureId === '001').isCoreMeasure = false;
+            volatileMeasures.find((m: any) => m.measureId === '009').isCoreMeasure = false;
 
             const result = UpdateMeasures.ingestChangeFile('core.csv', 'fakepath/', `${performanceYear}`, volatileMeasures);
 
             expect(result).toBe(0);
             expect(errorSpy).not.toHaveBeenCalled();
-            expect(volatileMeasures.find((m: any) => m.measureId === '001').isCoreMeasure).toBe(true);
-            expect(warningSpy).toHaveBeenCalledWith(`'001': 'Core Measure' was changed. Confirm the MVP source file ('Core Quality' rows) is updated to match.`);
-            expect(warningSpy).toHaveBeenCalledWith(`'001' is flagged as a Core Measure but is not a Core Measure for any MVP (coreMeasureFor is empty). Confirm the MVP source file will be updated.`);
+            expect(volatileMeasures.find((m: any) => m.measureId === '009').isCoreMeasure).toBe(true);
+            expect(warningSpy).toHaveBeenCalledWith(`'009': 'Core Measure' was changed. Confirm the MVP source file ('Core Quality' rows) is updated to match.`);
+            expect(warningSpy).toHaveBeenCalledWith(`'009' is flagged as a Core Measure but is not a Core Measure for any MVP (coreMeasureFor is empty). Confirm the MVP source file will be updated.`);
         });
 
         it('rejects a change request csv that includes the High Priority column', () => {
