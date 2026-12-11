@@ -1,5 +1,6 @@
 import { describe, it, beforeEach, afterEach, expect, jest } from '@jest/globals';
 import fs from 'fs';
+import fsExtra from 'fs-extra';
 import path from 'path';
 import appRoot from 'app-root-path';
 import { vol } from 'memfs';
@@ -115,6 +116,26 @@ describe('#update-measures-util', () => {
 
             expect(_.find(volatileMeasures, { measureId: '001' })).toBeUndefined();
             expect(infoSpy).toHaveBeenCalledWith(`Measure '001' removed.`);
+        });
+
+        it('should remove all strata rows, including quoted multi-line descriptions, for the deleted measure only', () => {
+            const strata = [
+                'measureId,stratumName,description',
+                '001,a,Rate 1',
+                '001,overall,"Rate 2: FOR REPORTING',
+                'Strata 1 + Strata 2, not the average"',
+                '002,a,Rate 1',
+            ].join('\n');
+            vol.fromNestedJSON({ './util/measures/9999': { 'quality-strata.csv': strata } });
+
+            const writeSpy = jest.spyOn(fsExtra, 'writeFileSync');
+
+            MeasuresLib.deleteMeasure('001', 'quality', volatileMeasures, 'util/measures/9999/');
+
+            expect(writeSpy).toHaveBeenCalledWith(
+                'util/measures/9999//quality-strata.csv',
+                'measureId,stratumName,description\n002,a,Rate 1'
+            );
         });
 
         it('should fail to delete the measure if not found', () => {
