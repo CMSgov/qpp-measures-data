@@ -101298,7 +101298,7 @@
         ],
         "allowedVendors": [
           "6853338",
-          "1718371"
+          "8483899"
         ]
       }
     ],
@@ -104621,9 +104621,10 @@
       {
         "category": "quality",
         "measureId": "ECPR51",
-        "title": "Discharge Prescription of Naloxone after Opioid Poisoning or Overdose",
-        "description": "Percentage of Opioid Poisoning or Overdose Patients Presenting to An Acute Care Facility Who Were Prescribed Naloxone at Discharge",
-        "metricType": "registrySinglePerformanceRate",
+        "title": "Opioid Use Disorder Intervention",
+        "description": "Percentage of patients diagnosed with opioid poisoning/overdose or opioid abuse/dependence with withdrawal who received appropriate opioid use disorder intervention.",
+        "metricType": "registryMultiPerformanceRate",
+        "overallAlgorithm": "overallStratumOnly",
         "isRegistryMeasure": true,
         "firstPerformanceYear": 2019,
         "lastPerformanceYear": null,
@@ -104656,9 +104657,20 @@
         ],
         "allowedVendors": [
           "1718371",
+          "6951597",
           "4757099",
-          "8483899"
-        ]
+          "8483899",
+          "3967247"
+        ],
+        "strata": [
+          {
+            "name": "PLACEHOLDER",
+            "description": "WARNING: Update strata file with new measure strata."
+          }
+        ],
+        "historic_benchmarks": {
+          "registry": "removed"
+        }
       },
       {
         "category": "quality",
@@ -104700,7 +104712,9 @@
         "allowedVendors": [
           "8483899",
           "5133825",
-          "1718371"
+          "1718371",
+          "4757099",
+          "3967247"
         ]
       },
       {
@@ -104789,7 +104803,8 @@
         "allowedVendors": [
           "8483899",
           "1718371",
-          "4757099"
+          "4757099",
+          "3967247"
         ]
       },
       {
@@ -104833,8 +104848,7 @@
         ],
         "allowedVendors": [
           "8483899",
-          "3967247",
-          "1725296"
+          "3967247"
         ]
       }
     ],
