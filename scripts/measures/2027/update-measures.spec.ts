@@ -105,7 +105,7 @@ const allowedCostScoreQualityChange = {
 };
 
 const allowedQcdrChange = {
-    measureId: 'AQI48',
+    measureId: 'AAD6',
     title: 'testTitle',
 };
 

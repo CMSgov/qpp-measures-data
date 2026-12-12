@@ -419,15 +419,24 @@ function findFinalInCategory(category: string, measuresJson: Measure[]): number 
  */
 function removeStrata(measureId: string, strata: string): string {
 
-    // Get an array of comma separated lines
-    const linesExceptFirst = strata.split('\n').slice(0);
+    // Split into CSV records, keeping newlines inside quoted fields within their record
+    const records: string[] = [];
+    let current = '';
+    let inQuotes = false;
+    for (const char of strata) {
+        if (char === '"') {
+            inQuotes = !inQuotes;
+        }
+        if (char === '\n' && !inQuotes) {
+            records.push(current);
+            current = '';
+        } else {
+            current += char;
+        }
+    }
+    records.push(current);
 
-    // Turn that into a data structure we can parse (array of arrays)
-    const linesArr = linesExceptFirst.map(line => line.split(','));
-
-    const output = linesArr.filter(line => line[0] !== measureId).join("\n");
-
-    return output;
+    return records.filter(record => record.split(',')[0] !== measureId).join('\n');
 
 }
 

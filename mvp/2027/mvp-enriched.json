@@ -613,7 +613,7 @@
         "category": "quality",
         "measureId": "ACR10",
         "title": "Hepatitis B Safety Screening",
-        "description": "If a patient is newly initiating biologic OR new synthetic DMARD therapy (e.g. methotrexate, leflunomide, etc.), then the medical record should indicate appropriate screening for hepatitis B in the preceding 12 month period.",
+        "description": "If a patient is newly initiating biologic OR new synthetic DMARD therapy (e.g. methotrexate, leflunomide, etc.), then the medical record should indicate appropriate screening for hepatitis B in the preceding 12-month period.",
         "metricType": "registrySinglePerformanceRate",
         "isRegistryMeasure": true,
         "firstPerformanceYear": 2020,
@@ -646,14 +646,15 @@
           "individual"
         ],
         "allowedVendors": [
-          "5598408"
+          "5598408",
+          "1157686"
         ]
       },
       {
         "category": "quality",
         "measureId": "ACR14",
         "title": "Gout: Serum Urate Target",
-        "description": "The percentage of patients aged 18 and older with at least one clinician encounter (including telehealth) during the measurement period and an active diagnosis of gout treated with urate-lowering therapy (ULT) for at least 12 months, whose most recent serum urate result is less than 6.0 mg/dL.",
+        "description": "The percentage of patients aged 18 and older, with at least one clinician encounter (including telehealth) during the measurement period and an active diagnosis of gout treated with urate-lowering therapy (ULT) for at least 12 months, whose most recent serum urate result is less than 6.0 mg/dL.",
         "metricType": "registrySinglePerformanceRate",
         "isRegistryMeasure": true,
         "firstPerformanceYear": 2020,
@@ -686,14 +687,15 @@
           "individual"
         ],
         "allowedVendors": [
-          "5598408"
+          "5598408",
+          "1157686"
         ]
       },
       {
         "category": "quality",
         "measureId": "ACR15",
         "title": "Safe Hydroxychloroquine Dosing",
-        "description": "If a patient is using hydroxychloroquine, then the average daily dose should be less than or equal to 5 mg/kg.",
+        "description": "If a patient is using hydroxychloroquine, then the average daily dose should be less than or equal to 5 mg/kg OR a HCQ blood level should be checked.",
         "metricType": "registrySinglePerformanceRate",
         "isRegistryMeasure": true,
         "firstPerformanceYear": 2021,
@@ -726,7 +728,8 @@
           "individual"
         ],
         "allowedVendors": [
-          "5598408"
+          "5598408",
+          "1157686"
         ]
       },
       {
@@ -11707,7 +11710,8 @@
           "individual"
         ],
         "allowedVendors": [
-          "5133825"
+          "5133825",
+          "1718371"
         ]
       },
       {
@@ -11750,7 +11754,9 @@
         "allowedVendors": [
           "8483899",
           "5133825",
-          "1718371"
+          "1718371",
+          "4757099",
+          "3967247"
         ]
       }
     ],
@@ -18103,8 +18109,9 @@
         "allowedVendors": [
           "6169123",
           "5551268",
+          "3386711",
           "6775913",
-          "9181695",
+          "4757099",
           "7418330"
         ]
       },
@@ -18112,7 +18119,7 @@
         "category": "quality",
         "measureId": "AQI71",
         "title": "Ambulatory Glucose Management",
-        "description": "Percentage of diabetic patients, aged 18 years and older, who receive an office-based or ambulatory surgery whose blood glucose level is appropriately managed throughout the perioperative period.\n\nThe measure consists of four performance rates:\n\na.\tPercentage of patients, aged 18 years and older, with a current diagnosis of diabetes mellitus receiving anesthesia services for office-based or ambulatory surgery whose blood glucose level is tested prior to the start of anesthesia\n\nb.\tPercentage of patients, aged 18 years and older, with a current diagnosis of diabetes mellitus receiving anesthesia services for office-based or ambulatory surgery who experienced a blood glucose level greater than or equal to 180 mg/dL (10.0 mmol/L) who received insulin prior to anesthesia end time\n\nc.\tPercentage of patients, aged 18 years and older, with a current diagnosis of diabetes mellitus receiving anesthesia services for office-based or ambulatory surgery who received insulin perioperatively and who received a follow-up blood glucose level check following the administration of insulin and prior to discharge\n\nd.\tPercentage of patients, aged 18 years and older, with a current diagnosis of diabetes mellitus receiving anesthesia services for office-based or ambulatory surgery who experienced a blood glucose level greater than or equal to 180 mg/dL (10.0 mmol/L) who received education on managing their glucose in the postoperative period prior to discharge",
+        "description": "Percentage of diabetic patients, aged 18 years and older, who receive an office-based or ambulatory surgery whose blood glucose level is appropriately managed throughout the perioperative period.\n\nThe measure consists of four performance rates:\n\na. Percentage of patients, aged 18 years and older, with a current diagnosis of diabetes mellitus receiving anesthesia services for office-based or ambulatory surgery whose blood glucose level is tested prior to the start of anesthesia\n\nb. Percentage of patients, aged 18 years and older, with a current diagnosis of diabetes mellitus receiving anesthesia services for office-based or ambulatory surgery who experienced a blood glucose level greater than or equal to 180 mg/dL (10.0 mmol/L) who received insulin prior to anesthesia end time\n\nc. Percentage of patients, aged 18 years and older, with a current diagnosis of diabetes mellitus receiving anesthesia services for office-based or ambulatory surgery who received insulin perioperatively and who received a follow-up blood glucose level check following the administration of insulin and prior to discharge\n\nd. Percentage of patients, aged 18 years and older, with a current diagnosis of diabetes mellitus receiving anesthesia services for office-based or ambulatory surgery who experienced a blood glucose level greater than or equal to 180 mg/dL (10.0 mmol/L) who received education on managing their glucose in the postoperative period prior to discharge\n\nNOTE: The overall measure score will be calculated as an average of the performance rates of parts A, B,\nC and D. In order to be scored on this measure, clinicians must have at least one eligible case reported\nfor each sub-metric: AQI71a, AQI71b, AQI71c, and AQI71d.",
         "metricType": "registryMultiPerformanceRate",
         "overallAlgorithm": "overallStratumOnly",
         "isRegistryMeasure": true,
@@ -18146,10 +18153,11 @@
           "individual"
         ],
         "allowedVendors": [
-          "5551268",
           "6169123",
+          "5551268",
+          "3386711",
           "6775913",
-          "9181695",
+          "4757099",
           "7418330"
         ],
         "strata": [
@@ -21939,7 +21947,7 @@
         "category": "quality",
         "measureId": "PIMSH13",
         "title": "Oncology: Mutation Testing for Stage IV Lung Cancer Completed Prior to the Start of Targeted Therapy",
-        "description": "Proportion of stage IV nsNSCLC patients tested for actionable biomarkers and received targeted therapy or chemotherapy based on biomarker results",
+        "description": "Percentage of patients diagnosed with stage IV non-small cell lung cancer (nsNSCLC) who were tested for actionable biomarkers and received guideline recommended targeted therapy or chemotherapy based on biomarker results.",
         "metricType": "registrySinglePerformanceRate",
         "isRegistryMeasure": true,
         "firstPerformanceYear": 2023,
@@ -21982,7 +21990,7 @@
         "category": "quality",
         "measureId": "PIMSH17",
         "title": "Oncology: Utilization of Prophylactic GCSF for Cancer Patients Receiving Low-Risk Chemotherapy (inverse measure)",
-        "description": "Percentage of patients with cancer (solid tumors only) receiving any white cell growth factors with during the first cycle of low-risk chemotherapy.",
+        "description": "Percentage of patients with cancer (solid tumors only) receiving any white cell growth factors during the first cycle of low-risk chemotherapy.",
         "metricType": "registrySinglePerformanceRate",
         "isRegistryMeasure": true,
         "firstPerformanceYear": 2025,
@@ -41482,7 +41490,7 @@
         "category": "quality",
         "measureId": "AAO20",
         "title": "Tympanostomy Tubes: Comprehensive Audiometric Evaluation",
-        "description": "Percentage of patients aged 6 months through 12 years with a diagnosis of otitis media with effusion (OME) who received tympanostomy tube insertion and received a comprehensive audiometric evaluation within 6 months prior to tympanostomy tube insertion",
+        "description": "Percentage of patients aged 6 months through 12 years who received a tympanostomy tube insertion and received a comprehensive audiometric evaluation within 6 months prior to tympanostomy tube insertion",
         "metricType": "registrySinglePerformanceRate",
         "isRegistryMeasure": true,
         "firstPerformanceYear": 2018,
@@ -52734,6 +52742,7 @@
         "allowedVendors": [
           "3471690",
           "7037323",
+          "4780619",
           "3967247",
           "1157686"
         ]
@@ -52780,6 +52789,7 @@
         "allowedVendors": [
           "3471690",
           "7037323",
+          "4780619",
           "3967247",
           "1157686"
         ]
@@ -52826,6 +52836,7 @@
         "allowedVendors": [
           "3471690",
           "7037323",
+          "4780619",
           "3967247",
           "1157686"
         ]
@@ -52872,6 +52883,7 @@
         "allowedVendors": [
           "3471690",
           "7037323",
+          "4780619",
           "3967247",
           "1157686"
         ]
@@ -56850,7 +56862,7 @@
         "category": "quality",
         "measureId": "IRIS2",
         "title": "Glaucoma – Intraocular Pressure Reduction",
-        "description": "Percentage of glaucoma patient visits where their IOP was below a threshold level based on the severity of their diagnosis.",
+        "description": "Percentage of glaucoma patient visits where the intraocular pressure (IOP) for each denominator-eligible eye was below the specified threshold based on severity of their diagnosis",
         "metricType": "registrySinglePerformanceRate",
         "isRegistryMeasure": true,
         "firstPerformanceYear": 2015,
@@ -60710,8 +60722,8 @@
       {
         "category": "quality",
         "measureId": "AAD12",
-        "title": "Melanoma: – Appropriate Surgical Margins",
-        "description": "Percentage of primary excisional surgeries for melanoma or melanoma in situ with Breslow depth and appropriate surgical margins per the National Comprehensive Cancer Network Clinical Practice Guidelines in Oncology- Melanoma (NCCN Guideline).",
+        "title": "Skin Cancer: Appropriate Surgical Margins",
+        "description": "Percentage of primary excisional surgeries for skin cancers (melanoma, BCC, and SCC, including in situ) with Breslow depth (melanoma only) and appropriate surgical margins per the National Comprehensive Cancer Network (NCCN) Clinical Practice Guidelines.",
         "metricType": "registrySinglePerformanceRate",
         "isRegistryMeasure": true,
         "firstPerformanceYear": 2020,
@@ -60751,7 +60763,7 @@
         "category": "quality",
         "measureId": "AAD6",
         "title": "Skin Cancer: Biopsy Reporting Time - Clinician to Patient",
-        "description": "Percentage of patients with skin biopsy specimens with a diagnosis of cutaneous basal or squamous cell carcinoma or melanoma (including in situ disease) or primary cutaneous malignancies who are notified of their final biopsy pathology findings within less than or equal to 8 days from the time the biopsy was performed.",
+        "description": "Percentage of patients with skin biopsy specimens with a diagnosis of cutaneous basal or squamous cell carcinoma or melanoma (including in situ disease) or primary cutaneous malignancies who are notified of their final biopsy pathology findings within less than or equal to 7 days from the time the biopsy was performed.",
         "metricType": "registrySinglePerformanceRate",
         "isRegistryMeasure": true,
         "firstPerformanceYear": 2020,
@@ -78850,7 +78862,7 @@
       {
         "category": "quality",
         "measureId": "ACRAD34",
-        "title": "Multi-strata weighted average for 3 CT Exam Types: Overall Percent of CT exams for which Dose Length Product is at or below the size-specific diagnostic reference level (for CT Abdomen-pelvis with contrast/single phase scan, CT Chest without contrast/single phase scan and CT Head/Brain without contrast/single phase scan)",
+        "title": "Multi-strata weighted average for 3 CT Exam Types: Overall Percent of CT exams for which Dose Length Product is at or below the size-specific diagnostic reference level (for CT Abdomen-pelvis with contrast/signal phase scan, CT Chest without contrast/signal phase scan and CT Head/Brain without contrast/signal phase scan)",
         "description": "Weighted average of 3 former QCDR measures, ACRad 31, ACRad 32, ACRad 33.",
         "metricType": "registryMultiPerformanceRate",
         "overallAlgorithm": "weightedAverage",
@@ -78885,7 +78897,10 @@
           "individual"
         ],
         "allowedVendors": [
-          "5303416"
+          "5303416",
+          "6704504",
+          "7037323",
+          "6394618"
         ],
         "strata": [
           {
@@ -78906,7 +78921,7 @@
         "category": "quality",
         "measureId": "QMM17",
         "title": "Appropriate Follow-up Recommendations for Ovarian-Adnexal Lesions using the Ovarian-Adnexal Reporting and Data System (O-RADS)",
-        "description": "The percentage of final reports for female patients receiving a transvaginal ultrasound (US) examination of the pelvis (including transabdominal/transvaginal exams) where a lesion is detected, in which the radiologist describes the lesion using ORADS Lexicon Descriptors, provides ORADS score, and subsequently makes the correct clinical management recommendation based on the ORADS Risk Stratification and Management System.",
+        "description": "The percentage of final reports for female patients receiving a transvaginal ultrasound (US) examination of the pelvis (including transabdominal/transvaginal exams) where an adnexal or ovarian lesion is detected, in which the radiologist describes the lesion using ORADS Lexicon Descriptors, provides ORADS score, and subsequently makes the correct clinical management recommendation based on the ORADS Risk Stratification and Management System.",
         "metricType": "registrySinglePerformanceRate",
         "isRegistryMeasure": true,
         "firstPerformanceYear": 2021,
@@ -78941,7 +78956,8 @@
         "allowedVendors": [
           "6394618",
           "5303416",
-          "6704504"
+          "6704504",
+          "7037323"
         ]
       },
       {
@@ -78983,7 +78999,8 @@
         "allowedVendors": [
           "6394618",
           "5303416",
-          "6704504"
+          "6704504",
+          "7037323"
         ]
       },
       {
@@ -79028,7 +79045,8 @@
         "allowedVendors": [
           "6394618",
           "5303416",
-          "6704504"
+          "6704504",
+          "7037323"
         ]
       }
     ],
@@ -89324,7 +89342,7 @@
         "category": "quality",
         "measureId": "CAP30",
         "title": "Urinary Bladder Cancer: Complete Analysis and Timely Reporting",
-        "description": "Percentage of urinary bladder carcinoma pathology reports that include the procedure, histologic tumor grade, histologic type, presence/absence of muscularis propria, presence/absence of lymphovascular invasion, and tumor extent. \nAND \nmeet the maximum 2 business day turnaround time (TAT) requirement (Report Date – Accession Date is less than or equal to 2 business days). \n\nINSTRUCTIONS: This measure has two performance rates that contribute to the overall performance score:\nStratum 1.\tPercent of cases for which all required data elements of the urinary bladder carcinoma pathology report are included.\nStratum 2.\tPercent of cases that meet the maximum 2 business day turnaround time.\nThe overall performance score submitted is a weighted average of: \n(Performance rate 1 x 70%)+(Performance rate 2 x 30%)",
+        "description": "Percentage of urinary bladder carcinoma pathology reports that include the procedure, histologic tumor grade, histologic type, presence/absence of muscularis propria, presence/absence of lymphatic and/or vascular invasion, and tumor extent. \nAND \nmeet the maximum 2 business day turnaround time (TAT) requirement (Report Date - Accession Date is less than or equal to 2 business days). \n\nINSTRUCTIONS: This measure has two performance rates that contribute to the overall performance score:\nStratum 1. Percent of cases for which all required data elements of the urinary bladder carcinoma pathology report are included.\nStratum 2. Percent of cases that meet the maximum 2 business day turnaround time.\nThe overall performance score submitted is a weighted average of: \n(Performance rate 1 x 70%)+(Performance rate 2 x 30%)",
         "metricType": "registrySinglePerformanceRate",
         "isRegistryMeasure": true,
         "firstPerformanceYear": 2020,
@@ -89481,7 +89499,8 @@
         ],
         "allowedVendors": [
           "7418330",
-          "6704504"
+          "6704504",
+          "7037323"
         ]
       },
       {
@@ -89524,14 +89543,16 @@
           "individual"
         ],
         "allowedVendors": [
-          "7418330"
+          "7418330",
+          "6704504",
+          "7037323"
         ]
       },
       {
         "category": "quality",
         "measureId": "QMM30",
         "title": "Appropriate Use of Bethesda System for Reporting Thyroid Cytopathology on Fine Needle Aspirations (FNA) of Thyroid Nodule(s)",
-        "description": "Percentage of final pathology reports for thyroid nodule fine needle aspiration (FNA) specimens that include documentation of the diagnostic category, range of estimated risk of malignancy (ROM), and clinical management options in accordance with the Bethesda System for Reporting Cytopathology, 3rd edition (2023), and for thyroid nodule specimens of indeterminate cytology (Bethesda 3 or 4), documentation that direct communication was sent to patient and/or treating physician (if known) to inform them that molecular panel testing may be appropriate.",
+        "description": "Percentage of final pathology reports for thyroid nodule fine needle aspiration (FNA) specimens that include documentation of the diagnostic category, risk of malignancy (ROM), and clinical management options in accordance with the Bethesda System for Reporting Cytopathology, 3rd edition (2023), and for thyroid nodule specimens of indeterminate cytology (Bethesda 3 or 4), documentation that direct communication was sent to patient and/or treating physician (if known) to inform them that molecular panel testing may be appropriate.",
         "metricType": "registrySinglePerformanceRate",
         "isRegistryMeasure": true,
         "firstPerformanceYear": 2025,
@@ -89568,7 +89589,8 @@
         ],
         "allowedVendors": [
           "7418330",
-          "6704504"
+          "6704504",
+          "7037323"
         ]
       },
       {
@@ -89611,7 +89633,9 @@
           "individual"
         ],
         "allowedVendors": [
-          "7418330"
+          "7418330",
+          "6704504",
+          "7037323"
         ]
       }
     ],
@@ -93187,7 +93211,8 @@
           "individual"
         ],
         "allowedVendors": [
-          "4117893"
+          "4117893",
+          "7037323"
         ]
       },
       {
@@ -93202,7 +93227,7 @@
         "eMeasureId": null,
         "nqfEMeasureId": null,
         "nqfId": null,
-        "measureType": "patientReportedOutcome",
+        "measureType": "outcome",
         "isCoreMeasure": false,
         "coreMeasureFor": [],
         "primarySteward": "Registry Clearinghouse in Collaboration with Ohio Foot and Ankle Medical Association",
@@ -93227,7 +93252,8 @@
           "individual"
         ],
         "allowedVendors": [
-          "4117893"
+          "4117893",
+          "7037323"
         ]
       },
       {
@@ -93242,7 +93268,7 @@
         "eMeasureId": null,
         "nqfEMeasureId": null,
         "nqfId": null,
-        "measureType": "patientReportedOutcome",
+        "measureType": "outcome",
         "isCoreMeasure": false,
         "coreMeasureFor": [],
         "primarySteward": "Registry Clearinghouse in Collaboration with Ohio Foot and Ankle Medical Association",
@@ -93267,7 +93293,8 @@
           "individual"
         ],
         "allowedVendors": [
-          "4117893"
+          "4117893",
+          "7037323"
         ]
       },
       {
@@ -93282,7 +93309,7 @@
         "eMeasureId": null,
         "nqfEMeasureId": null,
         "nqfId": null,
-        "measureType": "intermediateOutcome",
+        "measureType": "process",
         "isCoreMeasure": false,
         "coreMeasureFor": [],
         "primarySteward": "U.S. Wound Registry in Collaboration with Intellicure, LLC",
@@ -93308,7 +93335,7 @@
         ],
         "allowedVendors": [
           "6853338",
-          "1718371"
+          "8483899"
         ]
       },
       {
@@ -93439,7 +93466,7 @@
         ],
         "allowedVendors": [
           "6853338",
-          "1718371"
+          "8483899"
         ]
       }
     ],
@@ -101271,7 +101298,7 @@
         ],
         "allowedVendors": [
           "6853338",
-          "1718371"
+          "8483899"
         ]
       }
     ],
@@ -104594,9 +104621,10 @@
       {
         "category": "quality",
         "measureId": "ECPR51",
-        "title": "Discharge Prescription of Naloxone after Opioid Poisoning or Overdose",
-        "description": "Percentage of Opioid Poisoning or Overdose Patients Presenting to An Acute Care Facility Who Were Prescribed Naloxone at Discharge",
-        "metricType": "registrySinglePerformanceRate",
+        "title": "Opioid Use Disorder Intervention",
+        "description": "Percentage of patients diagnosed with opioid poisoning/overdose or opioid abuse/dependence with withdrawal who received appropriate opioid use disorder intervention.",
+        "metricType": "registryMultiPerformanceRate",
+        "overallAlgorithm": "overallStratumOnly",
         "isRegistryMeasure": true,
         "firstPerformanceYear": 2019,
         "lastPerformanceYear": null,
@@ -104629,9 +104657,20 @@
         ],
         "allowedVendors": [
           "1718371",
+          "6951597",
           "4757099",
-          "8483899"
-        ]
+          "8483899",
+          "3967247"
+        ],
+        "strata": [
+          {
+            "name": "PLACEHOLDER",
+            "description": "WARNING: Update strata file with new measure strata."
+          }
+        ],
+        "historic_benchmarks": {
+          "registry": "removed"
+        }
       },
       {
         "category": "quality",
@@ -104673,7 +104712,9 @@
         "allowedVendors": [
           "8483899",
           "5133825",
-          "1718371"
+          "1718371",
+          "4757099",
+          "3967247"
         ]
       },
       {
@@ -104762,7 +104803,8 @@
         "allowedVendors": [
           "8483899",
           "1718371",
-          "4757099"
+          "4757099",
+          "3967247"
         ]
       },
       {
@@ -104806,8 +104848,7 @@
         ],
         "allowedVendors": [
           "8483899",
-          "3967247",
-          "1725296"
+          "3967247"
         ]
       }
     ],
