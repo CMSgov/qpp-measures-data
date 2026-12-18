@@ -21,6 +21,7 @@ class Option(StrEnum):
     eligible_exception = "eligible_exception"
 
     procedure = "procedure"
+    procedure_exclusion = "procedure_exclusion"
     diagnosis = "diagnosis"
     diagnosis_exclusion = "diagnosis_exclusion"
     additional_procedure = "additional_procedure"
@@ -41,6 +42,7 @@ class Column(StrEnum):
     diagnosis = "diagnosis"
     diagnosis_exclusion = "diagnosis_exclusion"
     procedure = "procedure"
+    procedure_exclusion = "procedure_exclusion"
     min_age = "min_age"
     max_age = "max_age"
     sex_code = "sex_code"
@@ -183,24 +185,34 @@ def get_max_age(column: pd.Series) -> pd.Series:
 
 
 def get_option_code(
-    option_: str, data_element: pd.Series, code: pd.Series
+    option_: Option, data_element: pd.Series, code: pd.Series
 ) -> pd.Series:
     option_map = {
-        "eligible": is_eligible,
-        "eligible_exclusion": is_eligible_exclusion,
-        "eligible_exception": is_eligible_exception,
-        "performance_met": is_performance_met,
-        "performance_not_met": is_performance_not_met,
-        "procedure": is_procedure_code,
-        "diagnosis": is_diagnosis_code,
-        "diagnosis_exclusion": is_diagnosis_exclusion_code,
-        "additional_procedure": is_additional_procedure_code,
+        Option.eligible: is_eligible,
+        Option.eligible_exclusion: is_eligible_exclusion,
+        Option.eligible_exception: is_eligible_exception,
+        Option.performance_met: is_performance_met,
+        Option.performance_not_met: is_performance_not_met,
+        Option.procedure: is_procedure_code_inclusion,
+        Option.procedure_exclusion: is_procedure_exclusion_code,
+        Option.diagnosis: is_diagnosis_code,
+        Option.diagnosis_exclusion: is_diagnosis_exclusion_code,
+        Option.additional_procedure: is_additional_procedure_code,
     }
     option_fun = option_map[option_]
     # Need object dtype to include lists
     option_code = pd.Series(index=data_element.index, dtype="object")
-    is_option = option_fun(data_element)
-    option_code.loc[is_option] = code.loc[is_option]
+    if option_ == Option.procedure or option_ == Option.procedure_exclusion:
+        is_option = option_fun(data_element, code)
+        if option_ == Option.procedure_exclusion:
+            option_code.loc[is_option] = code.loc[is_option].str.replace(
+                "≠", "", regex=False
+            )
+        else:
+            option_code.loc[is_option] = code.loc[is_option]
+    else:
+        is_option = option_fun(data_element)
+        option_code.loc[is_option] = code.loc[is_option]
     return option_code
 
 
@@ -232,6 +244,20 @@ def is_procedure_code(data_element: pd.Series) -> pd.Series:
     starts_with_procedure_code = data_element.str.startswith(PROCEDURE_CODE, na=False)
     is_procedure_code_ = starts_with_procedure_code & (~contains_exception_exclusion)
     return is_procedure_code_
+
+
+def is_procedure_code_inclusion(data_element: pd.Series, code: pd.Series) -> pd.Series:
+    is_procedure_code_ = is_procedure_code(data_element)
+    leading_not_equal_sign = code.str.startswith("≠", na=False)
+    is_procedure_code_inclusion_ = is_procedure_code_ & (~leading_not_equal_sign)
+    return is_procedure_code_inclusion_
+
+
+def is_procedure_exclusion_code(data_element: pd.Series, code: pd.Series) -> pd.Series:
+    is_procedure_code_ = is_procedure_code(data_element)
+    leading_not_equal_sign = code.str.startswith("≠", na=False)
+    is_procedure_exclusion_code_ = is_procedure_code_ & leading_not_equal_sign
+    return is_procedure_exclusion_code_
 
 
 def is_eligible_exclusion(data_element: pd.Series) -> pd.Series:

@@ -81,6 +81,7 @@ def format_measure(data: pd.DataFrame, measure_id: str) -> dict:
         diagnosis = grp[Column.diagnosis].dropna().tolist()
         diagnosis_exclusion = grp[Column.diagnosis_exclusion].dropna().tolist()
         procedure = get_procedure(grp)
+        procedure_exclusion = grp[Column.procedure_exclusion].dropna().tolist()
         additional_procedure = (
             grp[Column.additional_procedure]
             .dropna()
@@ -100,6 +101,8 @@ def format_measure(data: pd.DataFrame, measure_id: str) -> dict:
             elig_opts.update({"diagnosisExclusionCodes": diagnosis_exclusion})
         if procedure:
             elig_opts.update({"procedureCodes": procedure})
+        if procedure_exclusion:
+            elig_opts.update({"procedureExclusionCodes": procedure_exclusion})
         if additional_procedure:
             elig_opts.update({"additionalProcedureCodes": additional_procedure})
         if not np.isnan(min_age):

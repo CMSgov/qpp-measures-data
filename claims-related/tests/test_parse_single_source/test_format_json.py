@@ -120,6 +120,19 @@ def test_format_json_new_filename_smoke_test(data_directory):
     _ = format_json(parsed_single_source)
 
 
+def test_format_json_2026(data_directory):
+    filename = "2026_Claims_Single_Source.csv"
+    filepath = data_directory / filename
+    source_csv = read_single_source_csv(filepath)
+    parsed_single_source = parse_single_source(source_csv)
+    json_formatted = format_json(parsed_single_source)
+    measure_128 = json_formatted["128"]
+    import pprint
+
+    pprint.pprint(measure_128)
+    print("foo")
+
+
 @pytest.mark.skipif(
     True, reason="Useful for comparing files, don't want to throw test failures now"
 )
