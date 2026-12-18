@@ -19,9 +19,6 @@ definitions:
       isToppedOutByProgram:
         description: isToppedOutByProgram is a boolean value that describes whether a benchmark isToppedOut is true for both the current year and the previous year. The effect is to cap the score at 7 points for that benchmark.
         type: boolean
-      isHighPriority:
-        description: whether the measure is a high priority measure (Outcome, Appropriate Use, Patient Experience, Patient Safety, Efficiency Measures, Care Coordination)
-        type: boolean
       isInverse:
         type: boolean
       metricType:
