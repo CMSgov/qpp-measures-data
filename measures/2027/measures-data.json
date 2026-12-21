@@ -16721,11 +16721,11 @@
     "strata": [
       {
         "name": "buprenorphine",
-        "description": "Patients who received a continuation of buprenorphine during their inpatient stay.  "
+        "description": "The patient received a continuation of buprenorphine during their inpatient stay.  "
       },
       {
         "name": "methadone",
-        "description": "Patients whose Methadone therapy is continued or changed to an equivalent IV dose to maintain the therapeutic level regimen during the perioperative period or, if in an ambulatory setting, methadone was provided as scheduled prior to surgery.  "
+        "description": "Methadone therapy for the patient is continued or changed to an equivalent IV dose to maintain the therapeutic level regimen during the perioperative period or, if in an ambulatory setting, methadone was provided as scheduled prior to surgery.  "
       }
     ]
   },
@@ -18081,8 +18081,16 @@
     ],
     "strata": [
       {
-        "name": "PLACEHOLDER",
-        "description": "WARNING: Update strata file with new measure strata."
+        "name": "naloxone",
+        "description": "Patients who were prescribed naloxone (or distributed naloxone in lieu of prescription) at discharge."
+      },
+      {
+        "name": "medication",
+        "description": "Patients who were ordered medication for opioid use disorder (MOUD)."
+      },
+      {
+        "name": "overall",
+        "description": "Overall weighted-average performance rate, calculated as: Overall Rate = (Rate1_Numerator + Rate2_Numerator) / (Rate1_Denominator + Rate2_Denominator)"
       }
     ],
     "historic_benchmarks": {
@@ -18410,7 +18418,7 @@
       },
       {
         "name": "serration&FollowUp",
-        "description": "Percentage of complete and adequately prepped screening colonoscopies of average-risk patients aged 45 to 75 years with biopsy or polypectomy and pathology findings of Sessile serrated polyp >= 10 mm OR sessile serrated polyp with dysplasia OR traditional serrated adenoma who had a recommended follow-up interval of 3 years for repeat colonoscopy consistent was given to the patient"
+        "description": "Percentage of complete and adequately prepped screening colonoscopies of average-risk patients aged 45 to 75 years with biopsy or polypectomy and pathology findings of Sessile serrated polyp >= 10 mm OR sessile serrated polyp with dysplasia OR traditional serrated adenoma for which a recommended follow-up interval of 3 years for repeat colonoscopy was given to the patient"
       }
     ]
   },
@@ -19296,7 +19304,7 @@
     "strata": [
       {
         "name": "nocormorbid20/20",
-        "description": "Eyes of patients with no comorbidities or additional procedures on the same date as the cataract surgery and a 20/20 or better post-operative best corrected distance visual acuity"
+        "description": "Eyes of patients with no comorbidities or additional procedures on the same date as the cataract surgery and a 20/20 or better post-operative best corrected distance visual acuity "
       },
       {
         "name": "comorbid20/200",
@@ -20009,8 +20017,16 @@
     ],
     "strata": [
       {
-        "name": "PLACEHOLDER",
-        "description": "WARNING: Update strata file with new measure strata."
+        "name": "reporting",
+        "description": "Patients who completed a validated distress screening (such as the NCCN Distress Thermometer) within 14 days prior to, or on Day 1 of each specific treatment cycle."
+      },
+      {
+        "name": "clinicalaction",
+        "description": "Patients who had at least one clinically appropriate action (e.g., a referral to a social worker, psychologist, financial counselor, palliative care, or a documented symptom management plan) initiated or documented within 14 days of that positive screening date."
+      },
+      {
+        "name": "performance",
+        "description": "Patients who achieved documented improvement or resolution of distress within 90 days of their initial positive assessment. Defined as a follow-up NCCN DT score that drops below the clinical distress threshold (score < 4), or a documented resolution of the specific trigger on the problem list has been resolved. If more than one screening is completed within the 90 day follow up, the latest screening results will be used."
       }
     ]
   },
@@ -20431,11 +20447,11 @@
     ],
     "strata": [
       {
-        "name": "screened",
+        "name": "reporting",
         "description": "Performance Rate 1: Percentage of patients 18 years and older with an active cancer diagnosis who are screened for distress using a comprehensive, standardized tool which assesses physical, emotional, social, practical, and spiritual concerns."
       },
       {
-        "name": "overall",
+        "name": "performance",
         "description": "Performance Rate 2:  Percentage of patients 18 years and older with an active cancer diagnosis who screen positive for distress using a comprehensive, standardized screening tool and achieve resolution or improvement within 6 months for at least 1 of their concerns."
       }
     ]
@@ -21600,8 +21616,12 @@
     ],
     "strata": [
       {
-        "name": "PLACEHOLDER",
-        "description": "WARNING: Update strata file with new measure strata."
+        "name": "remission",
+        "description": "Percentage of patients with SLE who achieve and maintain remission or low disease activity, defined as: SLEDAI-2K less than or equal to 4 OR Physician Global Assessment (PGA) less than or equal to 1 OR  Patient Lupus Activity Index (ptLAI) less than or equal to 1"
+      },
+      {
+        "name": "optimalcontrol",
+        "description": "Eligible visits where the patient is documented as being in optimal disease control or low disease activity using any one of the following during the visit: DAPSA28 less than or equal to 14 OR  BASDAI less than 4 OR GAP less than 12"
       }
     ]
   },

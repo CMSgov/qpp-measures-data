@@ -63822,7 +63822,7 @@
           },
           {
             "name": "serration&FollowUp",
-            "description": "Percentage of complete and adequately prepped screening colonoscopies of average-risk patients aged 45 to 75 years with biopsy or polypectomy and pathology findings of Sessile serrated polyp >= 10 mm OR sessile serrated polyp with dysplasia OR traditional serrated adenoma who had a recommended follow-up interval of 3 years for repeat colonoscopy consistent was given to the patient"
+            "description": "Percentage of complete and adequately prepped screening colonoscopies of average-risk patients aged 45 to 75 years with biopsy or polypectomy and pathology findings of Sessile serrated polyp >= 10 mm OR sessile serrated polyp with dysplasia OR traditional serrated adenoma for which a recommended follow-up interval of 3 years for repeat colonoscopy was given to the patient"
           }
         ]
       },
@@ -103638,8 +103638,16 @@
         ],
         "strata": [
           {
-            "name": "PLACEHOLDER",
-            "description": "WARNING: Update strata file with new measure strata."
+            "name": "naloxone",
+            "description": "Patients who were prescribed naloxone (or distributed naloxone in lieu of prescription) at discharge."
+          },
+          {
+            "name": "medication",
+            "description": "Patients who were ordered medication for opioid use disorder (MOUD)."
+          },
+          {
+            "name": "overall",
+            "description": "Overall weighted-average performance rate, calculated as: Overall Rate = (Rate1_Numerator + Rate2_Numerator) / (Rate1_Denominator + Rate2_Denominator)"
           }
         ],
         "historic_benchmarks": {
