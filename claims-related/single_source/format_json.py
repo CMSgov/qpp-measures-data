@@ -1,21 +1,28 @@
 """
 Construct the single source json from the parsed single source
 """
-import sys
+
 import argparse
-from pathlib import Path
-from itertools import chain
-import numpy as np
 import json
+import sys
+from itertools import chain
+from pathlib import Path
 
-from single_source.parser import Column, Option, read_single_source_csv, parse_single_source
+import numpy as np
+import pandas as pd
 
+from single_source.parser import (
+    Column,
+    Option,
+    parse_single_source,
+    read_single_source_csv,
+)
 
 INCLUSION_EXCLUSION_RENAME = {
     "modifier_inclusion": "modifiers",
     "modifier_exclusion": "modifierExclusions",
     "place_of_service_inclusion": "placesOfService",
-    "place_of_service_exclusion": "placesOfServiceExclusions"
+    "place_of_service_exclusion": "placesOfServiceExclusions",
 }
 
 PERFORMANCE_OPTIONS = [
@@ -26,14 +33,14 @@ PERFORMANCE_OPTIONS = [
 ]
 
 PERFORMANCE_OPTION_RENAME = {
-    Option.eligible_exception.value: "eligiblePopulationException",
-    Option.eligible_exclusion.value: "eligiblePopulationExclusion",
-    Option.performance_met.value: "performanceMet",
-    Option.performance_not_met.value: "performanceNotMet",
+    Option.eligible_exception: "eligiblePopulationException",
+    Option.eligible_exclusion: "eligiblePopulationExclusion",
+    Option.performance_met: "performanceMet",
+    Option.performance_not_met: "performanceNotMet",
 }
 
 
-def main():
+def main() -> None:
     parsed_args = parse_args(sys.argv[1:])
     output_path = Path(parsed_args.output_path)
     if output_path.exists() and parsed_args.overwrite is False:
@@ -44,7 +51,7 @@ def main():
     write_json(formatted_json, parsed_args.output_path)
 
 
-def parse_args(args):
+def parse_args(args) -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input-path", type=str, required=True)
     parser.add_argument("--output-path", type=str, required=True)
@@ -53,7 +60,7 @@ def parse_args(args):
     return parsed_args
 
 
-def format_json(parsed_single_source):
+def format_json(parsed_single_source: pd.DataFrame) -> dict:
     grouped = parsed_single_source.groupby("overall_measure_id")
     results = {}
     for m_id, grp in grouped:
@@ -62,7 +69,7 @@ def format_json(parsed_single_source):
     return results
 
 
-def format_measure(data, measure_id):
+def format_measure(data: pd.DataFrame, measure_id: str) -> dict:
     submission_groups = data.groupby("submission_criteria")
 
     performance_options = []
@@ -71,15 +78,19 @@ def format_measure(data, measure_id):
         perf_opts = get_all_performance_options(grp, sg_ky)
         performance_options.append(perf_opts)
 
-        diagnosis = grp[Column.diagnosis.value].dropna().tolist()
-        diagnosis_exclusion = grp[Column.diagnosis_exclusion.value].dropna().tolist()
+        diagnosis = grp[Column.diagnosis].dropna().tolist()
+        diagnosis_exclusion = grp[Column.diagnosis_exclusion].dropna().tolist()
         procedure = get_procedure(grp)
-        additional_procedure = grp[Column.additional_procedure.value].\
-            dropna().map(lambda x: dict(code=x)).\
-            tolist()
-        min_age = grp[Column.min_age.value].iloc[0]
-        max_age = grp[Column.max_age.value].iloc[0]
-        sex_code = grp[Column.sex_code.value].iloc[0]
+        procedure_exclusion = grp[Column.procedure_exclusion].dropna().tolist()
+        additional_procedure = (
+            grp[Column.additional_procedure]
+            .dropna()
+            .map(lambda x: dict(code=x))
+            .tolist()
+        )
+        min_age = grp[Column.min_age].iloc[0]
+        max_age = grp[Column.max_age].iloc[0]
+        sex_code = grp[Column.sex_code].iloc[0]
         elig_opts = {
             "optionGroup": sg_ky,
             "procedureCodes": procedure,
@@ -90,6 +101,8 @@ def format_measure(data, measure_id):
             elig_opts.update({"diagnosisExclusionCodes": diagnosis_exclusion})
         if procedure:
             elig_opts.update({"procedureCodes": procedure})
+        if procedure_exclusion:
+            elig_opts.update({"procedureExclusionCodes": procedure_exclusion})
         if additional_procedure:
             elig_opts.update({"additionalProcedureCodes": additional_procedure})
         if not np.isnan(min_age):
@@ -103,22 +116,24 @@ def format_measure(data, measure_id):
     result = {
         "eligibilityOptions": eligibility_options,
         "measureId": measure_id,
-        "performanceOptions": list(chain.from_iterable(performance_options))
+        "performanceOptions": list(chain.from_iterable(performance_options)),
     }
     return result
 
 
-def get_procedure(data):
-    procedure_column = Column.procedure.value
+def get_procedure(data: pd.DataFrame) -> list:
+    procedure_column = Column.procedure
     columns = [
         procedure_column,
         "modifier_inclusion",
         "modifier_exclusion",
         "place_of_service_inclusion",
-        "place_of_service_exclusion"
+        "place_of_service_exclusion",
     ]
     rename = {**INCLUSION_EXCLUSION_RENAME, procedure_column: "code"}
-    option_data = data.loc[~data.loc[:, procedure_column].isna(), columns].rename(columns=rename)
+    option_data = data.loc[~data.loc[:, procedure_column].isna(), columns].rename(
+        columns=rename
+    )
     results = []
     for x in option_data.to_dict("records"):
         drop_empty_inc_exc = {k: v for k, v in x.items() if k == "code" or v}
@@ -126,22 +141,24 @@ def get_procedure(data):
     return results
 
 
-def get_all_performance_options(data, submission_criteria):
+def get_all_performance_options(data: pd.DataFrame, submission_criteria: str) -> list:
     results = []
     for x in PERFORMANCE_OPTIONS:
-        perf_opt = get_performance_option(data, x.value, submission_criteria)
+        perf_opt = get_performance_option(data, x, submission_criteria)
         results.append(perf_opt)
     return list(chain.from_iterable(results))
 
 
-def get_performance_option(data, option, submission_criteria):
+def get_performance_option(
+    data: pd.DataFrame, option: str, submission_criteria: str
+) -> list:
     columns = [
         option,
         "modifier_inclusion",
         "modifier_exclusion",
         "place_of_service_inclusion",
         "place_of_service_exclusion",
-        "code_set"
+        "code_set",
     ]
     rename = {**INCLUSION_EXCLUSION_RENAME, option: "code"}
     option_data = data.loc[~data.loc[:, option].isna(), columns].rename(columns=rename)
@@ -152,21 +169,29 @@ def get_performance_option(data, option, submission_criteria):
         if cd_st == not_a_set:
             for y in x.drop(columns=["code_set"]).to_dict("records"):
                 drop_empty_inc_exc = {k: v for k, v in y.items() if k == "code" or v}
-                results.append({"qualityCodes": [drop_empty_inc_exc],
-                                "optionGroup": submission_criteria,
-                                "optionType": PERFORMANCE_OPTION_RENAME.get(option)})
+                results.append(
+                    {
+                        "qualityCodes": [drop_empty_inc_exc],
+                        "optionGroup": submission_criteria,
+                        "optionType": PERFORMANCE_OPTION_RENAME.get(option),
+                    }
+                )
         else:
             quality_codes = []
             for y in x.drop(columns=["code_set"]).to_dict("records"):
                 drop_empty_inc_exc = {k: v for k, v in y.items() if k == "code" or v}
                 quality_codes.append(drop_empty_inc_exc)
-            results.append({"qualityCodes": quality_codes,
-                            "optionGroup": submission_criteria,
-                            "optionType": PERFORMANCE_OPTION_RENAME.get(option)})
+            results.append(
+                {
+                    "qualityCodes": quality_codes,
+                    "optionGroup": submission_criteria,
+                    "optionType": PERFORMANCE_OPTION_RENAME.get(option),
+                }
+            )
     return results
 
 
-def write_json(json_data, file_path):
+def write_json(json_data: dict, file_path: str) -> None:
     with open(file_path, "w") as file_handle:
         json.dump(json_data, file_handle, sort_keys=True, indent=4)
 
