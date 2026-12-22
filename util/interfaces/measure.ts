@@ -151,6 +151,7 @@ export interface QualityMeasure extends BaseMeasure {
             placesOfService?: string[];
             placesOfServiceExclusions?: string[];
         }[];
+        procedureExclusionCodes?: string[];
         additionalProcedureCodes?: {
             code: string;
             modifiers?: string[];
