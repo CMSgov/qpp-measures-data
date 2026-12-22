@@ -462,6 +462,9 @@ definitions:
         description: A list of HCPCS or CPT codes, at least one of which must be present to meet the eligibility option.
         type: array
         items: { $ref: '#/definitions/codeObject' }
+      procedureExclusionCodes:
+        description: A list of HCPCS or CPT codes that, if present, exclude the patient from meeting the eligibility option.
+        type: array
       additionalProcedureCodes:
         description: A list of HCPCS or CPT codes, at least one of which must be present to meet the eligibility option. If present, this field imposes a requirement in addition to the one from the procedureCodes field.
         type: array
