@@ -1,29 +1,32 @@
-FROM public.ecr.aws/ews-network/python:3.10 as builder
+FROM python:3.13-alpine AS builder
 ENV LC_ALL='en_US.UTF-8'
 
-RUN yum -y install shadow-utils && \
-    useradd -m app
-
-ENV PIPENV_VENV_IN_PROJECT=1
+RUN apk update \
+    && apk upgrade --no-cache
 
 WORKDIR /home/app/
 
-COPY Pipfile .
-COPY Pipfile.lock .
-RUN pip install -q --upgrade pip
-RUN pip install pipenv
-RUN pipenv install --ignore-pipfile
+COPY uv.lock pyproject.toml .python-version ./
+RUN pip install uv
+RUN uv sync --extra dev --no-cache
 
-FROM public.ecr.aws/ews-network/python:3.10 as runtime
+FROM python:3.13-alpine AS runtime
 
-RUN yum -y install shadow-utils && \
-    yum -y install jq && \
-    useradd -m app
+RUN apk update \
+    && apk upgrade --no-cache
 
-RUN mkdir -p /home/app/{single_source,.venv,data,measures}
+WORKDIR /home/app/
+
 COPY --from=builder /home/app/.venv/ /home/app/.venv/
 COPY single_source/ /home/app/single_source/
+COPY tests /home/app/tests/
 
-WORKDIR /home/app/
+# Hardening: Create non-root user
+RUN addgroup -S appgroup \
+&& adduser -S appuser -G appgroup \
+&& chown -R appuser:appgroup /home/app/
 
-USER app
+USER appuser
+
+ENV PATH="/home/app/.venv/bin:$PATH"
+ENV PYTHONPATH="/home/app/"

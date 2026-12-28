@@ -1,0 +1,20 @@
+[project]
+name = "single_source"
+version = "0.1.0"
+description = ""
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pandas",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest"
+]
+
+[tool.ruff]
+extend-exclude = ["*.ipynb"]
+
+[tool.pytest]
+testpaths=["tests/test_parse_single_source/"]

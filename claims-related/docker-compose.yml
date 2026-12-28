@@ -1,8 +1,0 @@
-services:
-  single-source:
-    build:
-      context: ./
-      dockerfile: Dockerfile
-    volumes:
-      - ./data:/home/app/data/
-      - ../measures:/home/app/measures/
