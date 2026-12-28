@@ -1,0 +1,27 @@
+version: 0.2
+
+# Task 9 provisions the pinned tooling and npm CLI. First staging also requires
+# a trusted, read-only artifact receipt and tarball at /opt/qpp-measures-data-publish-input.
+# The protected project or broker injects GH_PAT. The project supplies SLACK_WEBHOOK_URL for the
+# notification step after verified npm publication, finalization and backfill.
+env:
+  parameter-store:
+    NPM_TOKEN: "/global/npm_token"
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 24
+      python: 3.12
+    commands:
+      - |
+        set -e
+        cd "/opt/qpp-measures-data-publish"
+        test "$(npm --version)" = 11.17.0
+  build:
+    commands:
+      - |
+        set -e
+        : "${GH_PAT:?Missing project GH_PAT}"
+        cd "/opt/qpp-measures-data-publish"
+        python3 -Es scripts/publish_release.py run

@@ -1,0 +1,27 @@
+version: 0.2
+
+# Task 9 provisions the trusted tooling, pinned npm and protected read-only
+# beta artifact receipt/tarball for first staging. Approval retries use the
+# deployment record. The protected project or broker injects GH_PAT.
+# Supply SLACK_WEBHOOK_URL as a project secret.
+env:
+  parameter-store:
+    NPM_TOKEN: "/global/npm_token"
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 24
+      python: 3.12
+    commands:
+      - |
+        set -e
+        cd "/opt/qpp-measures-data-publish"
+        test "$(npm --version)" = 11.17.0
+  build:
+    commands:
+      - |
+        set -e
+        : "${GH_PAT:?Missing project GH_PAT}"
+        cd "/opt/qpp-measures-data-publish"
+        python3 -Es scripts/publish_beta.py run

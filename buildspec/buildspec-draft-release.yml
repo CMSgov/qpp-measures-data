@@ -1,0 +1,17 @@
+version: 0.2
+
+# GH_PAT is injected by the protected draft project or its credential broker.
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - pip install uv
+      - cd "$CODEBUILD_SRC_DIR/buildspec/draft_release" && uv sync --frozen
+
+  build:
+    commands:
+      - ': "${GH_PAT:?Missing project GH_PAT}"'
+      - echo "Generating draft release..."
+      - cd "$CODEBUILD_SRC_DIR/buildspec/draft_release" && PYTHONPATH="$CODEBUILD_SRC_DIR/scripts" GITHUB_TOKEN="$GH_PAT" uv run python -m draft_release

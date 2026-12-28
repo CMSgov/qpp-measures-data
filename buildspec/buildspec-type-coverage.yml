@@ -1,0 +1,46 @@
+version: 0.2
+
+# Task 9 must supply this buildspec and the pinned scripts under /opt from a
+# trusted source. The project has no release credentials or status-writing role.
+# The platform-supplied /opt/qpp-measures-data-pr/evaluate receives the checkout
+# SHA as its only argument and the PR trigger/number from the environment. It
+# obtains a fresh result from the external trusted worker (check_pr_labels.py).
+# For native starts the worker verifies the checkout SHA against GitHub's head;
+# for label-only starts it also requires the trusted EXPECTED_HEAD_SHA override.
+# Only the worker's successful JSON result goes to stdout. Its GitHub read
+# token stays external, and a failed lookup of the beta variable must fail the
+# evaluation; only confirmed absence is represented by an unset variable.
+phases:
+  install:
+    runtime-versions:
+      nodejs: 24
+      python: 3.12
+  pre_build:
+    on-failure: ABORT
+    commands:
+      - |
+        set -eu
+        cd /opt/qpp-measures-data-pr
+        checkout_sha=$(git -C "${CODEBUILD_SRC_DIR:?Missing PR checkout}" rev-parse --verify HEAD)
+        if [ "$checkout_sha" != "${CODEBUILD_RESOLVED_SOURCE_VERSION:?Missing resolved source SHA}" ]; then
+          echo "PR checkout does not match the resolved source SHA." >&2
+          exit 1
+        fi
+        policy_result=$(/opt/qpp-measures-data-pr/evaluate "$checkout_sha")
+        PR_TEST_BASE=$(printf '%s\n' "$policy_result" | python3 -Es /opt/qpp-measures-data-pr/scripts/check_pr_labels.py --check-result "$checkout_sha")
+        export PR_TEST_BASE
+  build:
+    on-failure: ABORT
+    commands:
+      - |
+        set -eu
+        case "${PR_TEST_BASE:?Missing validated PR base}" in
+          develop|master)
+            cd "$CODEBUILD_SRC_DIR"
+            pip install uv
+            uv run --with pytest --with pyyaml pytest scripts/tests
+            (cd buildspec/draft_release && uv sync --frozen --extra dev && uv run pytest)
+            npm ci
+            npm test
+            ;;
+        esac

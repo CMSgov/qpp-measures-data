@@ -1,0 +1,13 @@
+version: 0.2
+
+# Manually start trusted tooling with GH_PAT injected by the protected project or broker.
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+
+  build:
+    commands:
+      - ': "${GH_PAT:?Missing project GH_PAT}"'
+      - python3 "$CODEBUILD_SRC_DIR/scripts/prepare_release.py" prepare

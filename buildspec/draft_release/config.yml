@@ -1,0 +1,42 @@
+# Categories for organizing release notes.
+# PRs are grouped by matching their labels against these categories.
+# A PR can appear in multiple categories if it carries labels for each.
+categories:
+  - title: '📏 Measure & MVP Updates'
+    labels:
+      - 'notes:measure-update'
+      - 'notes:mvp-update'
+  - title: '📍 Benchmark Updates'
+    labels:
+      - 'notes:benchmark-update'
+  - title: '🚀 Features'
+    labels:
+      - 'notes:feature'
+      - 'notes:enhancement'
+  - title: '🐛 Bug Fixes'
+    labels:
+      - 'notes:bug-fix'
+  - title: '🧰 Maintenance'
+    labels:
+      - 'notes:chore'
+      - 'notes:dependencies'
+
+# Template for each changelog entry.
+# Available placeholders: $TITLE, $AUTHOR, $NUMBER
+change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+change-title-escapes: '\<*_&'
+
+# Version resolver: determines the semver bump type from PR labels.
+# The script takes the highest priority bump across all merged PRs.
+# Priority: major (3) > minor (2) > patch (1)
+version-resolver:
+  major:
+    labels:
+      - 'version:major'
+  minor:
+    labels:
+      - 'version:minor'
+  patch:
+    labels:
+      - 'version:patch'
+  default: patch
