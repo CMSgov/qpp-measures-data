@@ -283,6 +283,18 @@ describe('#update-measures-util', () => {
             expect(updatedMeasure.isSevenPointCapRemoved).toBe(false);
             expect(updatedMeasure.sevenPointCapRemoved).toEqual([]);
         });
+
+        it('should keep isSevenPointCapRemoved true when the change omits sevenPointCapRemoved', () => {
+            const existing = _.find(volatileMeasures, { measureId: '001' });
+            existing.sevenPointCapRemoved = ['registry'];
+            existing.isSevenPointCapRemoved = true;
+
+            MeasuresLib.updateMeasure({ measureId: '001', category: Category.QUALITY }, volatileMeasures, '2027');
+
+            const updatedMeasure = _.find(volatileMeasures, { measureId: '001' });
+            expect(updatedMeasure.isSevenPointCapRemoved).toBe(true);
+            expect(updatedMeasure.sevenPointCapRemoved).toEqual(['registry']);
+        });
     });
 
     describe('addMeasure', () => {
