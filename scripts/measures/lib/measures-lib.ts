@@ -105,6 +105,10 @@ export function updateMeasure(change: MeasuresChange, measuresJson: Measure[], p
                 measuresJson[i] = {
                     ...measuresJson[i],
                     ...updateBenchmarksMetaData(change, performanceYear),
+                    // Derive from the merged measure so a CR that omits the cap column keeps the existing value.
+                    ...(performanceYear && parseInt(performanceYear, 10) > 2024 && {
+                        isSevenPointCapRemoved: !!(measuresJson[i] as { sevenPointCapRemoved?: string[] }).sevenPointCapRemoved?.length,
+                    }),
                 }
             }
             orderFields(measuresJson[i]);
